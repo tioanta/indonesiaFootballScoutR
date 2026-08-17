@@ -7,11 +7,27 @@
 train_scout_brain(df)
 }
 \arguments{
-\item{df}{A cleaned player data frame}
+\item{df}{A cleaned player data frame containing the columns \code{name},
+\code{age} and \code{market_value_est}.}
 }
 \value{
-A scout brain model object
+A scout brain model object: a list with the retained \code{data},
+the \code{features} matrix, and the \code{center}/\code{scale} vectors
+used to standardise them.
 }
 \description{
-Train similarity-based scout model
+Builds a lightweight scout model by scaling the numeric player features
+(\code{age} and \code{market_value_est}). The centring and scaling
+parameters are stored so that new players can later be projected into the
+same feature space. Rows with a missing \code{age} or
+\code{market_value_est} are dropped, as they cannot be compared.
+}
+\examples{
+df <- data.frame(
+  name = c("Player A", "Player B", "Player C"),
+  age = c(21, 23, 28),
+  market_value_est = c(5e8, 7.5e8, 3e8)
+)
+model <- train_scout_brain(df)
+
 }

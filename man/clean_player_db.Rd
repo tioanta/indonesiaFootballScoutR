@@ -7,19 +7,24 @@
 clean_player_db(df)
 }
 \arguments{
-\item{df}{A data frame containing raw player data}
+\item{df}{A data frame containing raw player data. Must contain the columns
+\code{name}, \code{age} and \code{market_value_est}.}
 }
 \value{
-A cleaned tibble
+A cleaned tibble with numeric \code{age} and \code{market_value_est}
+columns.
 }
 \description{
-Clean and standardize player database
+Standardises a raw player data frame scraped from Transfermarkt. The
+\code{age} column is parsed from strings such as \code{"14 Mar 1994 (31)"}
+and the \code{market_value_est} column from Rupiah strings such as
+\code{"Rp4,35Mlyr."}. Rows with a missing or empty \code{name} are dropped.
 }
 \examples{
 df <- data.frame(
   name = c("Player A", "Player B"),
-  age = c("21", "23"),
-  market_value_est = c("€500k", "€750k"),
+  age = c("14 Mar 1994 (31)", "24 Mei 2006 (19)"),
+  market_value_est = c("Rp4,35Mlyr.", "Rp434,54Jt."),
   club = c("Club A", "Club B"),
   league_country = c("Indonesia", "Indonesia"),
   stringsAsFactors = FALSE

@@ -7,15 +7,28 @@
 get_similar_players(model, player_name, top_n = 5)
 }
 \arguments{
-\item{model}{A trained scout brain model}
+\item{model}{A trained scout brain model, as returned by
+\code{\link{train_scout_brain}}.}
 
-\item{player_name}{Character. Name of the reference player}
+\item{player_name}{Character. Name of the reference player. Must match
+exactly one player in the model.}
 
-\item{top_n}{Integer. Number of similar players to return}
+\item{top_n}{Integer. Number of similar players to return.}
 }
 \value{
-A tibble of similar players
+A tibble of the \code{top_n} most similar players, ordered by
+descending cosine similarity, excluding the reference player.
 }
 \description{
 Find similar players using cosine similarity
+}
+\examples{
+df <- data.frame(
+  name = c("Player A", "Player B", "Player C"),
+  age = c(21, 23, 28),
+  market_value_est = c(5e8, 7.5e8, 3e8)
+)
+model <- train_scout_brain(df)
+get_similar_players(model, "Player A", top_n = 2)
+
 }

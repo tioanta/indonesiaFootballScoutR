@@ -4,14 +4,28 @@
 \alias{save_raw_data}
 \title{Save raw scouting data to CSV}
 \usage{
-save_raw_data(df)
+save_raw_data(
+  df,
+  dir = file.path(tools::R_user_dir("indonesiaFootballScoutR", "data"), "raw")
+)
 }
 \arguments{
-\item{df}{A data frame containing raw scouting results}
+\item{df}{A data frame containing raw scouting results.}
+
+\item{dir}{Character. Directory to write the CSV into. Defaults to the
+\code{raw} sub-directory of
+\code{tools::R_user_dir("indonesiaFootballScoutR", "data")}.}
 }
 \value{
-File path of saved CSV
+The file path of the saved CSV, invisibly.
 }
 \description{
-Save raw scouting data to CSV
+Writes a data frame to a dated CSV file. By default the file is written to
+the per-user data directory (see \code{\link{init_real_scout}}), which is
+CRAN-compliant; supply \code{dir} to write elsewhere.
+}
+\examples{
+df <- data.frame(name = "Player A", age = 21, market_value_est = 5e8)
+save_raw_data(df, dir = tempdir())
+
 }

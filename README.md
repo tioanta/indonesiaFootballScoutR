@@ -37,7 +37,11 @@ liga1 <- scrape_league(
   league_country = "Indonesia - Liga 1"
 )
 
+# Parses ages like "14 Mar 1994 (31)" and Rupiah values like "Rp4,35Mlyr."
 cleaned <- clean_player_db(liga1)
-head(cleaned)
+
+# Similarity-based scouting
+model <- train_scout_brain(cleaned)
+get_similar_players(model, "Teja Paku Alam", top_n = 5)
 ```
 

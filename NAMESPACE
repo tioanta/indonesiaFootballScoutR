@@ -3,6 +3,8 @@
 export(clean_player_db)
 export(get_similar_players)
 export(init_real_scout)
+export(parse_age)
+export(parse_rupiah)
 export(save_raw_data)
 export(scrape_club)
 export(scrape_league)

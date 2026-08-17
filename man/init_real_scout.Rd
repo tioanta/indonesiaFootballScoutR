@@ -4,8 +4,23 @@
 \alias{init_real_scout}
 \title{Initialize Real Scout directories}
 \usage{
-init_real_scout()
+init_real_scout(base_dir = tools::R_user_dir("indonesiaFootballScoutR", "data"))
+}
+\arguments{
+\item{base_dir}{Character. Base directory in which to create the
+\code{raw} and \code{processed} sub-directories. Defaults to
+\code{tools::R_user_dir("indonesiaFootballScoutR", "data")}.}
+}
+\value{
+Invisibly, a named character vector with the created \code{raw} and
+\code{processed} paths.
 }
 \description{
-Initialize Real Scout directories
+Creates the \code{raw} and \code{processed} sub-directories used to store
+scouting data. By default these are created under a per-user data directory
+returned by \code{\link[tools]{R_user_dir}}, which is CRAN-compliant.
+}
+\examples{
+init_real_scout(base_dir = tempfile("scout"))
+
 }

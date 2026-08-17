@@ -4,7 +4,7 @@
 \alias{scrape_club}
 \title{Scrape all players from a club}
 \usage{
-scrape_club(club_url, league_country)
+scrape_club(club_url, league_country = "Unknown League")
 }
 \arguments{
 \item{club_url}{URL of the club page}
@@ -12,8 +12,18 @@ scrape_club(club_url, league_country)
 \item{league_country}{Character. League or country name}
 }
 \value{
-A tibble of players
+A tibble of players. Returns an empty tibble if the page cannot be
+loaded.
 }
 \description{
 Scrape all players from a club
+}
+\examples{
+\dontrun{
+scrape_club(
+  "https://www.transfermarkt.co.id/persib-bandung/startseite/verein/3958",
+  league_country = "Indonesia - Liga 1"
+)
+}
+
 }

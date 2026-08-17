@@ -10,8 +10,21 @@ scrape_player(node)
 \item{node}{HTML node corresponding to a player row}
 }
 \value{
-A tibble with player information
+A tibble with one row of player information (\code{name},
+\code{age}, \code{market_value_est}).
 }
 \description{
 Scrape a single player row
+}
+\examples{
+node <- rvest::minimal_html(
+  "<table><tr class='odd'>
+     <td class='hauptlink'><a>Player A</a></td>
+     <td class='zentriert'></td>
+     <td class='zentriert'>14 Mar 1994 (31)</td>
+     <td class='rechts hauptlink'>Rp4,35Mlyr.</td>
+   </tr></table>"
+) |> rvest::html_node("tr.odd")
+scrape_player(node)
+
 }

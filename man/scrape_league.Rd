@@ -12,8 +12,18 @@ scrape_league(league_url, league_country = "Unknown League")
 \item{league_country}{Nama liga / negara}
 }
 \value{
-tibble
+A tibble of players across all clubs in the league. Clubs that fail
+to load are skipped with a warning.
 }
 \description{
 Scrape one league from Transfermarkt
+}
+\examples{
+\dontrun{
+scrape_league(
+  "https://www.transfermarkt.co.id/super-league/startseite/wettbewerb/IN1L",
+  league_country = "Indonesia - Liga 1"
+)
+}
+
 }
